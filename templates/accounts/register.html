@@ -1,0 +1,20 @@
+{% extends "library/base.html" %}
+{% block main_content %}
+
+<form action="" method="post">
+    {% csrf_token %}
+    <label for="username">Username</label>
+    <input type="text" name="username" placeholder="Enter username" required> <br> <br>
+    
+    <label for="password">Password</label>
+    <input type="text" name="password" placeholder="Enter password" required> <br> <br>
+
+    <label for="password2">Password</label>
+    <input type="text" name="password2" placeholder="Confirm your password" required> 
+    <button type="submit">Register</button>
+    {% if error %}
+    <p style="color: red;">{{error}}</p>
+    {% endif %}
+    <p> Dou you have allready an account so you can <a href="{% url 'login_user' %}">Sign in</a></p>
+</form>
+{% endblock  %}

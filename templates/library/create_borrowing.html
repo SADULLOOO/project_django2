@@ -1,0 +1,20 @@
+{% extends "library/base.html" %}
+
+{% block main_content %}
+
+<h1>Borrow book</h1>
+
+<h3>{{ book.title }}</h3>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <label>Due date</label>
+    <input type="date" name="due_date" required>
+
+    <button type="submit">Borrow</button>
+
+</form>
+
+{% endblock %}

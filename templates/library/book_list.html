@@ -1,0 +1,40 @@
+{% extends "library/base.html" %}
+{% block main_content %}
+
+
+<h3>{{title}}</h3>
+{% if books %}
+{% for book in books %}
+{% if book.photo %}
+<img src="{{ book.photo.url }}" alt="book.name" width="300px">
+{% else %}
+<p> Not found any photo </p>
+{% endif %}
+{% if book.is_available %}
+    <p style="color: green;">Available</p>
+
+    <a href="{% url 'create_borrowing' book.id %}">
+        Borrow
+    </a>
+
+{% else %}
+    <p style="color: red;">Not available</p>
+{% endif %}
+
+<hr>
+<p><strong>Book title:</strong>  {{book.title}}</p>
+<p><strong>Author Book:</strong>  {{book.author}}</p>
+<p><strong>Book vailabe:</strong>  {{book.is_available}}</p>
+<p><strong>Book created:</strong>  {{book.created_at}}</p>
+<a href="{% url 'update_book' book.id %}">Update book!</a>
+<a href="{% url 'delete_book' book.id %}">Delete book!</a>
+{% for borrow in borrows %}
+<p><strong> User:</strong>  {{borrow.user}}</p>
+<p><strong> Borrowed at:</strong>  {{borrow.borrowed_at}}</p>
+<p><strong> Due date:</strong>  {{borrow.due_date}}</p>
+{% endfor %}
+{% endfor %}
+{% endif %}
+
+{% endblock  %}
+
